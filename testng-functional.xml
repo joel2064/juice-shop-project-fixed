@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Juice Shop - Functional Suite" parallel="classes">
+    <listeners>
+        <listener class-name="com.store.listeners.TestListener"></listener>
+    </listeners>
+
+    <test name="Functional Tests" thread-count="3">
+        <parameter name="browser" value="chrome"></parameter>
+        <parameter name="execution" value="local"></parameter>
+        <groups>
+            <run>
+                <include name="functional"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.store.tests.RegisterTest"/>
+            <class name="com.store.tests.LoginTest"/>
+            <class name="com.store.tests.OrderTest"/>
+        </classes>
+    </test>
+</suite>

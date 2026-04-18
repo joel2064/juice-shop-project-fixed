@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Juice Shop Suite" parallel="classes">
+    <listeners>
+        <listener class-name="com.store.listeners.TestListener"></listener>
+    </listeners>
+
+    <test name="Register Page Test" thread-count="5">
+        <parameter name="browser" value="chrome"></parameter>
+        <parameter name="execution" value="local"></parameter>
+        <classes>
+            <class name="com.store.tests.RegisterTest"/>
+        </classes>
+    </test>
+
+    <test name="Login Page Test" thread-count="5">
+        <parameter name="browser" value="chrome"></parameter>
+        <parameter name="execution" value="local"></parameter>
+        <classes>
+            <class name="com.store.tests.LoginTest"/>
+        </classes>
+    </test>
+
+    <test name="Order Page Test" thread-count="5">
+        <parameter name="browser" value="chrome"></parameter>
+        <parameter name="execution" value="local"></parameter>
+        <classes>
+            <class name="com.store.tests.OrderTest"/>
+        </classes>
+    </test>
+</suite>

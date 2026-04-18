@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Juice Shop - Regression Suite" parallel="classes">
+    <listeners>
+        <listener class-name="com.store.listeners.TestListener"></listener>
+    </listeners>
+
+    <test name="Regression Tests" thread-count="5">
+        <parameter name="browser" value="chrome"></parameter>
+        <parameter name="execution" value="local"></parameter>
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.store.tests.RegisterTest"/>
+            <class name="com.store.tests.LoginTest"/>
+            <class name="com.store.tests.OrderTest"/>
+        </classes>
+    </test>
+</suite>
